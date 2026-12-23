@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For the all-false input every gate is identity; for other inputs the flip stage sends each supported output to a single-excitation string and the Z sign cancels its original coefficient.",
+      "clause": "s5-07",
+      "conclusion": "The first conjunct computes the Gram matrix of each local gate as identity. The second checks the complete output vector after the tensor product equals the column indexed by the all-false input.",
+      "definitions": "The gate first flips the bit when x at that factor is true and then multiplies the final output-one coordinate by the sign of the earlier true bits. This is Z of theta times X to the input bit power.",
+      "dependencies": "The source's prefix-sign formula and Fig. 2 specify each gate. Orthonormal columns of a square two-by-two matrix establish unitarity; no stability assumption enters.",
+      "hypotheses": "All factors act on two-dimensional spaces, and the source phase is the sum of earlier input bits. The target uses exactly this prefix parity and the given product order.",
+      "nonvacuity": "Each gate acts on both input basis vectors and the prescribed W column has n nonzero entries, so the equation cannot be satisfied by a zero vector or a map checked only on one chosen coordinate.",
+      "quantifiers": "For each n at least three and bit-string x the conjunction checks every gate index and every pair of gate inputs, followed by every output bit string.",
+      "scope_and_credit": "The explicit gate construction is credited to Li and Wang Lemma 3 and Fig. 2, while the earlier cited Miyake and Briegel paper supplies related three-qubit transformations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0809fa747d3d16346c24afffb500ff34c1ceda9418f552757809ec07840fa43",
+  "repository": "lean4human/L4H-20261223-203826-7AE6-LiWangGeneralizedWBasisLocalEquivalence",
+  "reviewer_operation": "site-review-GfDSQKodMkWxi_OgcXoZuSzWbV3G7Va6DNs3wYmIQ_8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clause combines the complete local unitarity check of each two-dimensional gate and the action of their full tensor product on every input column. Evaluating at all output coordinates establishes the displayed local-unitary identity in Lemma 3.",
+  "source_digest": "7f6692bf94af58c5398d36b501d77f2b8dd98a0bb1e177a2acb9027cf26a1d04",
+  "target_id": "proposition"
+}

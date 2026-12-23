@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "locally unitary equivalent to the multiqubit",
+      "id": "s5-07",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f03a9d2261dbd7bca91fcebe7e7caba93facc819",
+  "reading": {
+    "en": {
+      "contribution": "Check the actual local transformation relating every column to W.",
+      "credit": "Li and Wang write the local gate product in Lemma 3 and Fig. 2. Miyake and Briegel give earlier local transformations for a three-qubit W basis.",
+      "motivation": "The prescribed local gate products relate every source column to the generalized W state.",
+      "statement": "For $N\\ge3$ the stated product of local phase and flip gates takes each W column to the generalized W vector of the same norm.",
+      "title": "Local unitary equivalence of generalized W columns"
+    },
+    "zh": {
+      "contribution": "核验将任意列变换为 W 向量的原文局部酉。",
+      "credit": "Li 与 Wang 给出引理 3 和图 2 的局部门积；Miyake 与 Briegel 给出较早的三比特 W 基局部变换。",
+      "motivation": "原文指定的局部门乘积将每个基向量与广义 W 态联系起来。",
+      "statement": "当 $N\\ge3$ 时，原文指定的局部相位门和翻转门乘积将每列映到同范数的广义 W 向量。",
+      "title": "广义 W 基列的局部酉等价"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-203826-7AE6-LiWangGeneralizedWBasisLocalEquivalence",
+  "review_scope": {
+    "boundary_cases": "The candidate fixes the signed basis and exact physical bit order.",
+    "correspondence": {
+      "conclusion": "For at least three qubits the prescribed local gate product maps every column to the generalized W vector of the same norm.",
+      "correspondence": "The displayed definition or claim is represented in its actual finite coordinates.",
+      "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+      "hypotheses": "At least three qubits. Use the prescribed order of local phase gates after bit flips. Both vectors have the same unnormalized norm.",
+      "reviewer": "site-review-GfDSQKodMkWxi_OgcXoZuSzWbV3G7Va6DNs3wYmIQ_8",
+      "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+      "source_statement": "For at least three qubits the prescribed local gate product maps every column to the generalized W vector of the same norm."
+    },
+    "dependencies": "Create the second claim of Lemma 3 as a written result. The target encodes the specified local gates, their unitarity and their action on all columns. The argument uses the source's signed prefix weights and Fig. 2. The paper-audit replay recorded exact strict exit 0 and a Mathesis file-target pass.",
+    "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+    "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+    "preparer": "site-publication-f03a9d2261dbd7bca91fcebe7e7caba93facc819",
+    "reviewer": "site-review-GfDSQKodMkWxi_OgcXoZuSzWbV3G7Va6DNs3wYmIQ_8",
+    "source_sha256": "7f6692bf94af58c5398d36b501d77f2b8dd98a0bb1e177a2acb9027cf26a1d04",
+    "target_digest": "ea3a697745ea561947bc4a2d659b6ecf67af25e1248396f62fd419fc2e27a3f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mao-Sheng Li",
+      "Yan-Ling Wang"
+    ],
+    "locator": "§5 pp. 8–9, Lemma 3 local equivalence and Fig. 2",
+    "path": "README.md",
+    "prior_credit": "Li and Wang write the local gate product in Lemma 3 and Fig. 2. Miyake and Briegel give earlier local transformations for a three-qubit W basis.",
+    "revision": "f03a9d2261dbd7bca91fcebe7e7caba93facc819",
+    "sha256": "7f6692bf94af58c5398d36b501d77f2b8dd98a0bb1e177a2acb9027cf26a1d04"
+  },
+  "source_digest": "7f6692bf94af58c5398d36b501d77f2b8dd98a0bb1e177a2acb9027cf26a1d04",
+  "sources": {
+    "README.md": {
+      "sha256": "7f6692bf94af58c5398d36b501d77f2b8dd98a0bb1e177a2acb9027cf26a1d04"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev LiWangW_Label (n : ℕ) := Fin n → Bool\n\ndef LiWangW_flip {n : ℕ} (j : Fin n) (x : LiWangW_Label n) : LiWangW_Label n :=\n  fun i => if i = j then !(x i) else x i\n\ndef LiWangW_prefix {n : ℕ} (j : Fin n) (x : LiWangW_Label n) : ℕ :=\n  (Finset.univ.filter fun i : Fin n => i < j ∧ x i = true).card\n\nnoncomputable def LiWangW_column {n : ℕ} (x y : LiWangW_Label n) : ℂ :=\n  ∑ j : Fin n, if y = LiWangW_flip j x then (-1 : ℂ) ^ LiWangW_prefix j x else 0\n\nnoncomputable def LiWangW_gate {n : ℕ} (x : LiWangW_Label n)\n    (j : Fin n) (out inp : Bool) : ℂ :=\n  let final := if x j then !inp else inp\n  if out = final then\n    if out then (-1 : ℂ) ^ LiWangW_prefix j x else 1\n  else 0\n\n/-- Lemma 3's displayed product of local gates maps each column to W. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (_ : 3 ≤ n) (x : LiWangW_Label n),\n    (∀ (j : Fin n) (a b : Bool),\n      (∑ s : Bool, star (LiWangW_gate x j s a) * LiWangW_gate x j s b) =\n        if a = b then (1 : ℂ) else 0) ∧\n    ∀ y : LiWangW_Label n,\n      (∑ a : LiWangW_Label n, (∏ j : Fin n, LiWangW_gate x j (y j) (a j)) *\n        LiWangW_column x a) = LiWangW_column (fun _ => false) y\n\n",
+    "state": "preparing",
+    "target_digest": "ea3a697745ea561947bc4a2d659b6ecf67af25e1248396f62fd419fc2e27a3f1"
+  },
+  "target_id": "proposition"
+}
