@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ea3a697745ea561947bc4a2d659b6ecf67af25e1248396f62fd419fc2e27a3f1",
-      "source": {
-        "revision": "f03a9d2261dbd7bca91fcebe7e7caba93facc819",
-        "path": "README.md",
-        "sha256": "7f6692bf94af58c5398d36b501d77f2b8dd98a0bb1e177a2acb9027cf26a1d04",
-        "authors": [
-          "Mao-Sheng Li",
-          "Yan-Ling Wang"
-        ],
-        "locator": "§5 pp. 8–9, Lemma 3 local equivalence and Fig. 2",
-        "prior_credit": "Li and Wang write the local gate product in Lemma 3 and Fig. 2. Miyake and Briegel give earlier local transformations for a three-qubit W basis."
-      },
       "reading": {
         "en": {
           "statement": "For $N\\ge3$ the stated product of local phase and flip gates takes each W column to the generalized W vector of the same norm.",
@@ -36,7 +23,44 @@
           "title": "广义 W 基列的局部酉等价",
           "value": "核验将任意列变换为 W 向量的原文局部酉。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The candidate fixes the signed basis and exact physical bit order.",
+        "correspondence": {
+          "conclusion": "For at least three qubits the prescribed local gate product maps every column to the generalized W vector of the same norm.",
+          "correspondence": "The displayed definition or claim is represented in its actual finite coordinates.",
+          "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+          "hypotheses": "At least three qubits. Use the prescribed order of local phase gates after bit flips. Both vectors have the same unnormalized norm.",
+          "reviewer": "site-review-GfDSQKodMkWxi_OgcXoZuSzWbV3G7Va6DNs3wYmIQ_8",
+          "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+          "source_statement": "For at least three qubits the prescribed local gate product maps every column to the generalized W vector of the same norm."
+        },
+        "dependencies": "Create the second claim of Lemma 3 as a written result. The target encodes the specified local gates, their unitarity and their action on all columns. The argument uses the source's signed prefix weights and Fig. 2. The paper-audit replay recorded exact strict exit 0 and a Mathesis file-target pass.",
+        "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+        "evidence": {
+          "audit_sha256": "9bd4295f49073c7ad2d009d4f80708660f2072108da60d2da30581a73aa878a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e0809fa747d3d16346c24afffb500ff34c1ceda9418f552757809ec07840fa43"
+        },
+        "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+        "preparer": "site-publication-f03a9d2261dbd7bca91fcebe7e7caba93facc819",
+        "reviewer": "site-review-GfDSQKodMkWxi_OgcXoZuSzWbV3G7Va6DNs3wYmIQ_8",
+        "source_sha256": "7f6692bf94af58c5398d36b501d77f2b8dd98a0bb1e177a2acb9027cf26a1d04",
+        "target_digest": "ea3a697745ea561947bc4a2d659b6ecf67af25e1248396f62fd419fc2e27a3f1"
+      },
+      "source": {
+        "authors": [
+          "Mao-Sheng Li",
+          "Yan-Ling Wang"
+        ],
+        "locator": "§5 pp. 8–9, Lemma 3 local equivalence and Fig. 2",
+        "path": "README.md",
+        "prior_credit": "Li and Wang write the local gate product in Lemma 3 and Fig. 2. Miyake and Briegel give earlier local transformations for a three-qubit W basis.",
+        "revision": "f03a9d2261dbd7bca91fcebe7e7caba93facc819",
+        "sha256": "7f6692bf94af58c5398d36b501d77f2b8dd98a0bb1e177a2acb9027cf26a1d04"
+      },
+      "state": "ready",
+      "target_digest": "ea3a697745ea561947bc4a2d659b6ecf67af25e1248396f62fd419fc2e27a3f1"
     }
   }
 }
