@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-203826-7AE6-LiWangGeneralizedWBasisLocalEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ea3a697745ea561947bc4a2d659b6ecf67af25e1248396f62fd419fc2e27a3f1",
+      "source": {
+        "revision": "f03a9d2261dbd7bca91fcebe7e7caba93facc819",
+        "path": "README.md",
+        "sha256": "7f6692bf94af58c5398d36b501d77f2b8dd98a0bb1e177a2acb9027cf26a1d04",
+        "authors": [
+          "Mao-Sheng Li",
+          "Yan-Ling Wang"
+        ],
+        "locator": "§5 pp. 8–9, Lemma 3 local equivalence and Fig. 2",
+        "prior_credit": "Li and Wang write the local gate product in Lemma 3 and Fig. 2. Miyake and Briegel give earlier local transformations for a three-qubit W basis."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $N\\ge3$ the stated product of local phase and flip gates takes each W column to the generalized W vector of the same norm.",
+          "title": "Local unitary equivalence of generalized W columns",
+          "value": "Check the actual local transformation relating every column to W."
+        },
+        "zh": {
+          "statement": "当 $N\\ge3$ 时，原文指定的局部相位门和翻转门乘积将每列映到同范数的广义 W 向量。",
+          "title": "广义 W 基列的局部酉等价",
+          "value": "核验将任意列变换为 W 向量的原文局部酉。"
+        }
+      }
+    }
+  }
 }
